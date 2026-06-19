@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surya Hemanth Krishna | Senior Test Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1c92d2;
+            --accent: #0f5b8a;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --bg-card: rgba(255, 255, 255, 0.75);
+            --bg-card-hover: rgba(255, 255, 255, 0.95);
+            --border-light: rgba(255, 255, 255, 0.5);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            --shadow-color: rgba(28, 146, 210, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1c92d2;
+            /* fallback */
+            background: -webkit-linear-gradient(to right, #f2fcfe, #1c92d2);
+            background: linear-gradient(to right, #f2fcfe, #1c92d2);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--text-main);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(242, 252, 254, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            color: var(--text-main);
+        }
+
+        .btn-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-actions .btn-sm {
+                display: none;
+                /* Hide download text on mobile to save space */
+            }
+        }
+
+        /* Bento Grid System */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section {
+            padding: 50px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 2px;
+            background: var(--border-light);
+            flex-grow: 1;
+            margin-left: 20px;
+        }
+
+        .bento-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px var(--shadow-color);
+        }
+
+        /* Hero Bento */
+        .hero-section {
+            padding-top: 150px;
+            padding-bottom: 60px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .hero-main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .greeting {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .name {
+            font-size: clamp(40px, 6vw, 70px);
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        .title {
+            font-size: clamp(20px, 3vw, 30px);
+            color: var(--accent);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .hero-summary {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .deliverables {
+            background: rgba(28, 146, 210, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 30px;
+        }
+
+        .deliverables h4 {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+
+        .deliverables ul {
+            list-style: none;
+        }
+
+        .deliverables li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .deliverables li strong {
+            color: var(--text-main);
+        }
+
+        .deliverables li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Recruiter ID Card */
+        .recruiter-id-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6));
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .recruiter-id-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .recruiter-id-card h3 {
+            color: var(--text-main);
+            font-size: 18px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recruiter-id-card ul {
+            list-style: none;
+        }
+
+        .recruiter-id-card li {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding-bottom: 10px;
+        }
+
+        .recruiter-id-card li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .recruiter-id-card li span {
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .recruiter-id-card li strong,
+        .recruiter-id-card li a {
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .recruiter-id-card li a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(28, 146, 210, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(28, 146, 210, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(28, 146, 210, 0.2);
+        }
+
+        /* About Section Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .about-text strong {
+            color: var(--text-main);
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-box h3 {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .stat-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Timeline Bento */
+        .timeline-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .timeline-card {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .timeline-meta {
+            text-align: right;
+            border-right: 3px solid var(--primary);
+            padding-right: 20px;
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-company {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .timeline-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .timeline-content ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .timeline-content li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        /* Skills Bento */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .skill-box {
+            flex: 1 1 350px;
+            max-width: 500px;
+        }
+
+        .skill-box h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tags span {
+            padding: 8px 16px;
+            background: #fff;
+            color: var(--text-main);
+            border: 1px solid rgba(28, 146, 210, 0.2);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .skill-tags span:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Achievements Bento */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .achievement-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .achievement-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .achievement-box h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .achievement-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Projects Bento */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+
+        .project-tech span {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(15, 91, 138, 0.1);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Education Bento */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .education-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .education-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .education-info p {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .education-year {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .education-card {
+                align-items: flex-start;
+            }
+        }
+
+        /* Footer */
+        .footer-wrapper {
+            padding: 40px 0;
+        }
+
+        .footer-card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px 40px;
+        }
+
+        .footer-bottom {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            text-align: left;
+        }
+
+        .footer-brand .logo {
+            font-size: 28px;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-copy p {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-brand {
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+
+            .hero-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-card {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .timeline-meta {
+                text-align: left;
+                border-right: none;
+                border-left: 3px solid var(--primary);
+                padding-left: 20px;
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .name {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="#" class="logo">Surya Krishna<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://drive.google.com/file/d/1F0GYcXmq4NSs-IpfCTidoDqX2T9xM95H/view?usp=drive_link"
+                    target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Download Resume</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Bento Section -->
+    <section class="hero-section container">
+        <div class="hero-grid">
+            <div class="bento-card hero-main fade-in-up">
+                <p class="greeting">Hi, I'm</p>
+                <h1 class="name">Surya Hemanth Krishna</h1>
+                <h2 class="title">Senior Test Engineer</h2>
+                <p class="hero-summary">Ensuring quality, reliability, and seamless connectivity across next-generation
+                    automotive platforms.</p>
+
+                <div class="deliverables">
+                    <h4>What I deliver when you hire me</h4>
+                    <ul>
+                        <li>🚀 <strong>Zero-defect releases</strong> through robust automation & testing.</li>
+                        <li>⚡ <strong>Streamlined workflows</strong> utilizing Python, CAPL, & Generative AI.</li>
+                        <li>🛡️ <strong>Deep domain expertise</strong> in CarPlay, Android Auto, & CAN protocols.</li>
+                    </ul>
+                </div>
+
+                <div class="btn-group">
+                    <a href="mailto:shkrishna2424@gmail.com" class="btn btn-primary">Get In Touch</a>
+                    <a href="#experience" class="btn btn-secondary">View Work</a>
+                </div>
+            </div>
+
+            <div class="recruiter-id-card fade-in-up" style="transition-delay: 0.2s;">
+                <h3>📌 Quick Info</h3>
+                <ul>
+                    <li><span>Name</span> <strong>Surya Hemanth Krishna</strong></li>
+                    <li><span>Role</span> <strong>Senior Test Engineer</strong></li>
+                    <li><span>Experience</span> <strong>5+ Years</strong></li>
+                    <li><span>Mobile</span> <a href="tel:+918499049398">+91 8499049398</a></li>
+                    <li><span>Email</span> <a href="mailto:shkrishna2424@gmail.com">shkrishna2424@gmail.com</a></li>
+                    <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/surya-hemanth-krishna-59b94b2a4/"
+                            target="_blank" rel="noopener noreferrer">Surya Krishna</a></li>
+                    <li><span>GitHub</span> <a href="https://github.com/suryakrishna1997" target="_blank"
+                            rel="noopener noreferrer">Surya Krishna</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section container">
+        <h2 class="section-title fade-in-up">About Me</h2>
+        <div class="about-grid">
+            <div class="bento-card about-text fade-in-up">
+                <p>Hi, I'm an Automotive Embedded Test Engineer. Over the last 5+ years, I've had the incredible
+                    opportunity to validate infotainment and connectivity systems for some of the biggest names in the
+                    industry, including <strong>Honda</strong>, <strong>General Motors</strong>, and
+                    <strong>Nissan</strong>.
+                </p>
+                <p>Most of my day-to-day work revolves around deep protocol-level validation (like CAN, CAN-TP, and
+                    UDS), handling CarPlay and Android Auto certifications, and rigorously testing Bluetooth profiles.
+                    But my real passion is automation. I absolutely love writing Python and CAPL scripts to cut down on
+                    repetitive manual testing and make our entire process run smoother.</p>
+                <p>Lately, I've also been incorporating Generative AI and prompt engineering into my workflow. It's been
+                    a game-changer for speeding up how I write test cases, document defects, and track down root causes!
+                </p>
+            </div>
+            <div class="stats-grid fade-in-up" style="transition-delay: 0.2s;">
+                <div class="stat-box">
+                    <h3>5+</h3>
+                    <p>Years Experience</p>
+                </div>
+                <div class="stat-box">
+                    <h3>12+</h3>
+                    <p>Vehicle Variants</p>
+                </div>
+                <div class="stat-box">
+                    <h3>3</h3>
+                    <p>Major OEMs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section container">
+        <h2 class="section-title fade-in-up">Core Skills</h2>
+        <div class="skills-grid">
+            <div class="bento-card skill-box fade-in-up">
+                <h3>Testing & Simulation</h3>
+                <div class="skill-tags">
+                    <span>CANoe</span><span>CANalyzer</span><span>GPS Simulator</span><span>PCTS</span><span>FACETS
+                        3.0</span>
+                </div>
+            </div>
+
+            <div class="bento-card skill-box fade-in-up" style="transition-delay: 0.1s;">
+                <h3>Hardware & Flashing</h3>
+                <div class="skill-tags">
+                    <span>Renesas Flash Tool</span><span>QFIL</span><span>ADB</span><span>Wi-Fi/BT Sniffer</span>
+                </div>
+            </div>
+
+            <div class="bento-card skill-box fade-in-up" style="transition-delay: 0.2s;">
+                <h3>Protocols & Connectivity</h3>
+                <div class="skill-tags">
+                    <span>CAN</span><span>CAN-TP</span><span>UDS</span><span>CarPlay</span><span>Android
+                        Auto</span><span>Bluetooth</span>
+                </div>
+            </div>
+
+            <div class="bento-card skill-box fade-in-up" style="transition-delay: 0.3s;">
+                <h3>Programming & AI</h3>
+                <div class="skill-tags">
+                    <span>Python</span><span>CAPL Scripting</span><span>Automation</span><span>Generative
+                        AI</span><span>Prompt Engineering</span>
+                </div>
+            </div>
+
+            <div class="bento-card skill-box fade-in-up" style="transition-delay: 0.4s;">
+                <h3>Methodologies & ALM</h3>
+                <div class="skill-tags">
+                    <span>Agile/Scrum</span><span>Jira</span><span>Zephyr</span><span>Confluence</span><span>V-Model</span><span>Regression
+                        Testing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section container">
+        <h2 class="section-title fade-in-up">Experience</h2>
+        <div class="timeline-grid">
+            <div class="bento-card timeline-card fade-in-up">
+                <div class="timeline-meta">
+                    <div class="timeline-date">May 2025 – Present</div>
+                    <div class="timeline-company">Honda Motor Corp.</div>
+                </div>
+                <div class="timeline-content">
+                    <h3>Senior Test Engineer @ KPIT</h3>
+                    <ul>
+                        <li>I currently lead the feature validation and defect verification processes across 12
+                            different vehicle variants.</li>
+                        <li>I actively use tools like CANoe, CANalyzer, and GPS Simulators to thoroughly test
+                            infotainment systems.</li>
+                        <li>I built a custom automation script using Python and ADB, which cut down our manual log
+                            retrieval time by over 60%.</li>
+                        <li>I was awarded "KROWN Points" by leadership for delivering exceptionally high-quality test
+                            policies.</li>
+                        <li>I collaborate closely with development teams to ensure all connected vehicle features meet
+                            strict quality standards before release.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bento-card timeline-card fade-in-up">
+                <div class="timeline-meta">
+                    <div class="timeline-date">Sep 2024 – May 2025</div>
+                    <div class="timeline-company">General Motors</div>
+                </div>
+                <div class="timeline-content">
+                    <h3>System Test Engineer @ People-Tech</h3>
+                    <ul>
+                        <li>I led the certification testing for CarPlay and Android Auto integration using
+                            industry-standard tools like PCTS and FACETS.</li>
+                        <li>I was responsible for investigating and debugging complex wireless connectivity issues using
+                            Bluetooth and Wi-Fi sniffers.</li>
+                        <li>I executed rigorous KPI metrics testing to guarantee smooth media streaming and accurate,
+                            lag-free navigation.</li>
+                        <li>I collaborated closely with the integration teams to resolve blockers and ensure we
+                            consistently met strict certification standards.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bento-card timeline-card fade-in-up">
+                <div class="timeline-meta">
+                    <div class="timeline-date">Apr 2021 – Sep 2024</div>
+                    <div class="timeline-company">Nissan</div>
+                </div>
+                <div class="timeline-content">
+                    <h3>Projection Certification Engineer @ TCS</h3>
+                    <ul>
+                        <li>I spearheaded the Apple CarPlay and Android Auto projection certification testing across 3
+                            different Nissan vehicle models.</li>
+                        <li>I executed official compliance test suites (like PCTS and ATS) to validate projection
+                            protocols against strict Apple and Google guidelines.</li>
+                        <li>I captured and analyzed deep wireless sniffer logs to debug tricky connectivity drops and
+                            performance issues during active projection.</li>
+                        <li>I was awarded the TCS 1,000 Gems award for identifying 11 critical, certification-blocking
+                            defects in just one month, which helped the team avoid major launch delays.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section container">
+        <h2 class="section-title fade-in-up">Projects & Tools</h2>
+        <div class="projects-grid">
+            <div class="bento-card project-card fade-in-up">
+                <h3>Diagnostic Automation Tool</h3>
+                <p>A comprehensive Windows Batch and ADB utility that automates log retrieval and video recording from
+                    test units, significantly reducing manual effort during test cycles.</p>
+                <div class="project-tech">
+                    <span>Python</span><span>ADB</span><span>Batch Script</span>
+                </div>
+            </div>
+
+            <div class="bento-card project-card fade-in-up" style="transition-delay: 0.1s;">
+                <h3>CANalyzer Log Parsing Script</h3>
+                <p>Custom CAPL and Python scripts designed to parse and analyze CAN network logs, automatically flagging
+                    protocol violations and generating summary reports.</p>
+                <div class="project-tech">
+                    <span>CAPL</span><span>Python</span><span>CANoe</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section container">
+        <h2 class="section-title fade-in-up">Key Achievements</h2>
+        <div class="achievements-grid">
+            <div class="bento-card achievement-box fade-in-up">
+                <div class="achievement-icon">🏆</div>
+                <h3>TCS 1,000 Gems Award</h3>
+                <p>Identified 11 verified critical defects in a single month across the Nissan program, recognized for
+                    outstanding defect detection capability.</p>
+            </div>
+
+            <div class="bento-card achievement-box fade-in-up" style="transition-delay: 0.1s;">
+                <div class="achievement-icon">👑</div>
+                <h3>KPIT KROWN Points</h3>
+                <p>Recognized for exceptional quality in test policy creation and test case documentation for Honda
+                    Motor Corp.</p>
+            </div>
+
+            <div class="bento-card achievement-box fade-in-up" style="transition-delay: 0.2s;">
+                <div class="achievement-icon">⚡</div>
+                <h3>Diagnostic Automation Tool</h3>
+                <p>Built a one-click Windows Batch & ADB tool to auto-fetch logs and video recordings, eliminating
+                    manual steps and saving significant test cycle time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section container">
+        <h2 class="section-title fade-in-up">Education & Certifications</h2>
+        <div class="education-grid">
+            <div class="bento-card education-card fade-in-up">
+                <div class="education-info">
+                    <h3>Bachelor of Technology</h3>
+                    <p>Electrical and Communication Engineering</p>
+                    <p>Percentile : <b>63%</b></p>
+                </div>
+                <div class="education-year">2016 - 2019</div>
+            </div>
+
+            <div class="bento-card education-card fade-in-up" style="transition-delay: 0.1s;">
+                <div class="education-info">
+                    <h3>ISTQB Certified Tester</h3>
+                    <p>Foundation Level</p>
+                    <p><b>Udemy</b></p>
+                </div>
+                <div class="education-year">2024</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-wrapper container">
+        <div class="bento-card footer-card fade-in-up">
+            <div class="footer-bottom">
+                <div class="footer-brand">
+                    <a href="#" class="logo">SHK<span>.</span></a>
+                    <p>Senior Test Engineer</p>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#achievements">Achievements</a>
+                    <a href="#education">Education</a>
+                </div>
+
+                <div class="footer-copy">
+                    <p>&copy; 2026 Surya Hemanth Krishna.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+
+</html>
